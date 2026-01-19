@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish</title>
+    <style>
+        body {
+            background: linear-gradient(100deg, #d7bf82,  #d7bf82);
+            display: flex;
+            justify-content: center;
+        }
+
+        .contanier {
+            width: 500px;
+            height: 600px;
+            background-color: white;
+            margin-top: 100px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px;
+            display: grid;
+        }
+
+        .header {
+            width: 400px;
+            height: 60px;
+            margin-left: 50px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bosh {
+            width: 5px;
+            height: 40px;
+            background-color:#d7bf82;
+            margin-left: 20px;
+        }
+
+        .midle {
+            width: 200px;
+            height: 30px;
+            margin-left: 150px;
+            margin-top: -50px;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        input {
+            font-size: 20px;
+            margin: 10px auto;
+            border: 1.5px solid #ddd;
+            width: 400px;
+            height: 50px;
+            border-radius: 5px;
+            margin-top: -50px;
+        }
+
+        input:focus {
+            outline: none;
+            background-color: #d7bf82;
+            box-shadow: 0 0 0 3px rgba(255, 184, 3, 0.3);
+        }
+
+        p {
+            margin-left: 45px;
+            margin-top: -20px;
+            font-family: sans-serif;
+            color: grey;
+        }
+
+        button {
+            font-size: 20px;
+            width: 410px;
+            height: 55px;
+            margin-left: 40px;
+            color: white;
+            border-radius: 5px;
+            background-color: #d7bf82;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 #5d5d5d;
+            transition: all 0.15s ease;
+            border: 1.5px solid #555;
+        }
+
+        button:active {
+            box-shadow: -2px -2px 0 #5d5d5d;
+            transform: translateY(4px);
+        }
+
+        .signin-text {
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+        }
+
+        .signin-text a {
+            color: #ffb703;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signin-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contanier">
+        <div class="header">
+            <div class="bosh"></div>
+            <h1 style="font-size: 40px; font-family: sans-serif;">Talabalar</h1>
+        </div>
+        <div class="midle" style="display: flex;">
+            <h style="font-size: 26px; font-family: sans-serif;">TIZIMGA KIRISH</h>
+        </div>
+        <p>Foydalanuvchi nomi</p>
+        <input type="email" id="username">
+        <p>Parol</p>
+        <input type="password" id="password">
+     <a href="index.html">   <button id="signup-button">TIZIMGA KIRISH</button></a>
+            
+        
+    </div>
+
+    <script>
+        // Wait for the document to load fully
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Get the button element and form inputs
+            
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+
+            // Listen for click event on the SIGN UP button
+            signupButton.addEventListener('click', function (event) {
+                event.preventDefault(); // Prevent any default behavior (e.g., navigation)
+
+                const username = usernameInput.value;
+                const password = passwordInput.value;
+
+                // Check if the fields are not empty
+                if (username && password) {
+                    // Save username and password to localStorage
+                    localStorage.setItem('username', username);
+                    localStorage.setItem('password', password);
+
+                    alert('Malumotlar qabul qilindi');
+
+                    // Redirect to the login page after saving data
+                    window.location.href = 'kirish.html';
+                } else {
+                    alert('xatolik! hisobni qayta kiriting');
+                }
+            });
+        });
+    </script>
+</body>
+
+
+</html>
